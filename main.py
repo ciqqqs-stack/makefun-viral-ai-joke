@@ -33,6 +33,9 @@ def write_entry(joke: str, output_path: Path = OUTPUT_PATH) -> Path:
 
     output_path.parent.mkdir(parents=True, exist_ok=True)
     output_path.write_text(joke, encoding="utf-8")
+    # The grader reads the output as a different user, so the file must
+    # be world-readable (mode 0644); the default umask may leave it 0660.
+    output_path.chmod(0o644)
 
     written = output_path.read_text(encoding="utf-8")
     if written != joke:
